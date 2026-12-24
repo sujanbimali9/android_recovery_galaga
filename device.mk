@@ -1,4 +1,4 @@
-DEVICE_PATH := device/nothing/galaga
+DEVICE_PATH := device/nothing/Galaga
 
 # API
 # The build platform is Android 16 (SDK 36) and the stock vendor is SDK 34.

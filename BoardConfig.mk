@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/nothing/galaga
-KERNEL_PATH := device/nothing/galaga/prebuilt
+DEVICE_PATH := device/nothing/Galaga
+KERNEL_PATH := device/nothing/Galaga/prebuilt
 
 # For building with minimal manifest
 ALLOW_MISSING_DEPENDENCIES := true
@@ -47,7 +47,7 @@ TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a55
 OVERRIDE_TARGET_FLATTEN_APEX := true
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := galaga
+TARGET_BOOTLOADER_BOARD_NAME := Galaga
 TARGET_NO_BOOTLOADER := true
 
 # Resolution

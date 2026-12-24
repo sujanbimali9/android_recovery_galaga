@@ -17,14 +17,14 @@
 #
 #     Please maintain this if you use this script or any part of it
 #
-FDEVICE="galaga"
+FDEVICE="Galaga"
 
 fox_get_target_device() {
-local chkdev=$(echo "$BASH_SOURCE" | grep -iw galaga)
+local chkdev=$(echo "$BASH_SOURCE" | grep -iw Galaga)
    if [ -n "$chkdev" ]; then
       FOX_BUILD_DEVICE="$FDEVICE"
    else
-      chkdev=$(set | grep BASH_ARGV | grep -iw galaga)
+      chkdev=$(set | grep BASH_ARGV | grep -iw Galaga)
       [ -n "$chkdev" ] && FOX_BUILD_DEVICE="$FDEVICE"
    fi
 }
@@ -91,7 +91,7 @@ if [ "$(echo "$1" | tr '[:upper:]' '[:lower:]')" = "$FDEVICE" -o "$FOX_BUILD_DEV
     export OF_MAINTAINER="AshBorn"
 
     # Virtual A/B (dynamic partitions + vendor_boot recovery)
-    export FOX_TARGET_DEVICES="galaga,Galaga,A001"
+    export FOX_TARGET_DEVICES="Galaga,A001"
     export FOX_VIRTUAL_AB_DEVICE=1
     export FOX_VENDOR_BOOT_RECOVERY=1
     export OF_NO_REFLASH_CURRENT_ORANGEFOX=1

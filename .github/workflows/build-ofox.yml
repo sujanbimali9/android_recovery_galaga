@@ -29,7 +29,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: ofox-galaga-${{ github.ref }}
+  group: ofox-Galaga-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -39,8 +39,8 @@ jobs:
     env:
       FOX_BRANCH: ${{ github.event.inputs.fox_branch || '16.0' }}
       BUILD_MODE: ${{ github.event.inputs.build_mode || 'artifact' }}
-      DEVICE: galaga
-      LUNCH: fox_galaga-ap2a-eng
+      DEVICE: Galaga
+      LUNCH: fox_Galaga-ap2a-eng
       USE_CCACHE: "1"
       CCACHE_DIR: /tmp/ccache
       CCACHE_EXEC: /usr/bin/ccache
@@ -194,7 +194,7 @@ jobs:
           set -eo pipefail
           mkdir -p artifacts release
           OUT="ofox/out/target/product/${DEVICE}"
-          IMG="$OUT/vendor_boot-ofox-galaga.img"
+          IMG="$OUT/vendor_boot-ofox-Galaga.img"
           if [ ! -f "$IMG" ]; then
             echo "Missing $IMG"
             exit 1

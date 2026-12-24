@@ -24,9 +24,9 @@ else
         top=$(cd "$script_dir/../../.." && pwd)
     fi
 fi
-device=$top/device/nothing/galaga
-product=$top/out/target/product/galaga
-work=$product/galaga-repack
+device=$top/device/nothing/Galaga
+product=$top/out/target/product/Galaga
+work=$product/Galaga-repack
 rm -rf "$work"; mkdir -p "$work"
 
 mkbootimg="python3 $top/system/tools/mkbootimg/mkbootimg.py"
@@ -182,7 +182,7 @@ $mkbootimg \
     --ramdisk_type 2 --ramdisk_name recovery --vendor_ramdisk_fragment "$work/twrp.lz4" \
     --vendor_boot "$work/vendor_boot-unsigned.img"
 
-output=$product/vendor_boot-ofox-galaga.img
+output=$product/vendor_boot-ofox-Galaga.img
 cp "$work/vendor_boot-unsigned.img" "$output"
 
 # Zero-salt test AVB footer for unlocked bootloader use.
