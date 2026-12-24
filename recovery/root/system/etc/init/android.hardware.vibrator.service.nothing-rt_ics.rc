@@ -1,0 +1,14 @@
+on fs
+    chown root root /dev/aac_richtap
+    chmod 0666 /dev/aac_richtap
+
+service vendor.vibrator /system/bin/hw/android.hardware.vibrator.service.nothing-rt_ics
+    class hal
+    interface aidl android.hardware.vibrator.IVibrator/default
+    user root
+    group root input
+    setenv RICHTAP_DEVICE_PATH /dev/aac_richtap
+    setenv ENV_RICHTAP_CONFIG_PATH /etc/aac_richtap.config
+    setenv LD_LIBRARY_PATH /system/lib64
+    disabled
+    seclabel u:r:recovery:s0

@@ -93,6 +93,9 @@ on property:twrp.modules.loaded=true
     # Stock bootctrl is AIDL (IBootControl/default). update_engine_sideload needs
     # it to switch slots for A/B ZIP installs.
     start vendor.boot-default
+    chown system system /dev/aac_richtap
+    chmod 0666 /dev/aac_richtap
+    start vendor.vibrator
 
 on property:galaga.tee.registry_ok=1
     start mobicore

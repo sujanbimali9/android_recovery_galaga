@@ -82,6 +82,7 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/recovery/root/system/bin/galaga_vbmeta_spoof.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/galaga_vbmeta_spoof.sh \
     $(DEVICE_PATH)/recovery/root/system/etc/twrp.flags:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/twrp.flags \
     $(DEVICE_PATH)/recovery/root/system/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/vintf/manifest.xml \
+    $(DEVICE_PATH)/recovery/root/system/etc/init/android.hardware.vibrator.service.nothing-rt_ics.rc:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/init/android.hardware.vibrator.service.nothing-rt_ics.rc \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/app,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/app) \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/bin,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin) \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/recovery/root/vendor/etc,$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc) \
@@ -103,3 +104,6 @@ RECOVERY_LIBRARY_SOURCE_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/libkeymaster4support.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/libkeymaster4_1support.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/libpuresoftkeymasterdevice.so
+
+TARGET_RECOVERY_DEVICE_MODULES += android.hardware.vibrator.service.nothing-rt_ics
+RECOVERY_BINARY_SOURCE_FILES += $(TARGET_OUT_EXECUTABLES)/android.hardware.vibrator.service.nothing-rt_ics
