@@ -107,3 +107,8 @@ RECOVERY_LIBRARY_SOURCE_FILES += \
 
 TARGET_RECOVERY_DEVICE_MODULES += android.hardware.vibrator.service.nothing-rt_ics
 RECOVERY_BINARY_SOURCE_FILES += $(TARGET_OUT_EXECUTABLES)/android.hardware.vibrator.service.nothing-rt_ics
+
+# libsysutils for recovery/libtar
+TARGET_RECOVERY_DEVICE_MODULES += libsysutils
+TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
+    $(TARGET_OUT_SHARED_LIBRARIES)/libsysutils.so

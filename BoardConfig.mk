@@ -80,9 +80,11 @@ BOARD_TAGS_OFFSET := 0x07C88000
 BOARD_DTB_SIZE := 340181
 BOARD_DTB_OFFSET := 0x07C88000
 BOARD_VENDOR_CMDLINE := bootopt=64S3,32N2,64N2 log_buf_len=1M ignore_loglevel printk.devkmsg=on
+BOARD_VENDOR_CMDLINE += androidboot.selinux=permissive
 
 BOARD_MKBOOTIMG_ARGS += --vendor_cmdline "$(BOARD_VENDOR_CMDLINE)"
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_PAGE_SIZE) --board ""
+BOARD_MKBOOTIMG_ARGS += --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
@@ -93,9 +95,16 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
 
-# Keep only extra recovery modules missing from stock under prebuilt/modules/vendor_boot.
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD :=
+# Vendor ramdisk modules: all stock modules plus the extras (see prepare-vendor-boot.sh)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/vendor_boot/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load.recovery))
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+
+# Stock first_stage_ramdisk as an extra platform fragment (keeps symlinks)
+BOARD_VENDOR_RAMDISK_FRAGMENTS += stock_first_stage
+BOARD_VENDOR_RAMDISK_FRAGMENT.stock_first_stage.PREBUILT := $(KERNEL_PATH)/first_stage.cpio.lz4
+BOARD_VENDOR_RAMDISK_FRAGMENT.stock_first_stage.MKBOOTIMG_ARGS := --ramdisk_type PLATFORM
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
@@ -183,3 +192,9 @@ TW_SUPPORT_INPUT_AIDL_HAPTICS_FQNAME := "IVibrator/default"
 TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.vibrator-V2-cpp.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.vibrator-V2-ndk.so
+
+# libc++ with __libcpp_verbose_abort, replaces the recovery copy
+BOARD_RECOVERY_IMAGE_PREPARE += cp -f vendor/recovery/prebuilt/arm64/libc++_v36.so $(TARGET_RECOVERY_ROOT_OUT)/system/lib64/libc++.so;
+
+# HIDL memory libs: overwrite the build's copies in system/lib64
+BOARD_RECOVERY_IMAGE_PREPARE += $(foreach l,libhidlmemory.so android.hidl.memory@1.0.so android.hidl.memory.token@1.0.so,cp -f $(DEVICE_PATH)/recovery/root/vendor/lib64/$(l) $(TARGET_RECOVERY_ROOT_OUT)/system/lib64/$(l);)
