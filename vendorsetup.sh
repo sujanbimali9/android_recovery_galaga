@@ -97,6 +97,9 @@ if [ "$(echo "$1" | tr '[:upper:]' '[:lower:]')" = "$FDEVICE" -o "$FOX_BUILD_DEV
     export OF_NO_REFLASH_CURRENT_ORANGEFOX=1
     export OF_FORCE_PREBUILT_KERNEL=1
 
+    # Dark theme by default
+    export FOX_LOCAL_CALLBACK_SCRIPT="$PWD/device/nothing/Galaga/fox_callback.sh"
+
     # Build VARs
     if [ -n "$FOX_BUILD_LOG_FILE" -a -f "$FOX_BUILD_LOG_FILE" ]; then
         export | grep "FOX" >> $FOX_BUILD_LOG_FILE
