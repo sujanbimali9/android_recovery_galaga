@@ -157,6 +157,14 @@ jobs:
           echo "Applied patches:"
           git -C ofox/bootable/recovery diff --stat
 
+      - name: Enable vibrator AIDL for recovery
+        run: |
+          set -eo pipefail
+          f=ofox/hardware/interfaces/vibrator/aidl/Android.bp
+          grep -q 'recovery_available: true' "$f" || \
+            sed -i '/name: "android.hardware.vibrator",/a\    recovery_available: true,' "$f"
+          grep -q 'recovery_available: true' "$f"
+
       - name: Build OrangeFox
         working-directory: ofox
         env:
